@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% block title %}Liste des Stagiaires{% endblock %} {% block content %}
+<h1>Liste des Stagiaires</h1>
+<a href="{% url 'stagiaires:add' %}" class="btn btn-primary mb-3">Ajouter un stagiaire</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Spécialité</th>
+            <th>Statut</th>
+            <th>Encadrant</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for stagiaire in stagiaires %}
+        <tr>
+            <td>{{ stagiaire.nom }}</td>
+            <td>{{ stagiaire.prenom }}</td>
+            <td>{{ stagiaire.email }}</td>
+            <td>{{ stagiaire.telephone }}</td>
+            <td>{{ stagiaire.specialite }}</td>
+            <td>{{ stagiaire.statut }}</td>
+            {% if stagiaire.encadrant %}
+            <td>{{ stagiaire.encadrant.nom }}</td>
+            {% else %}
+            <td>-</td>
+            {% endif %}
+            <td>
+                <a href="{% url 'stagiaires:detail' stagiaire.id %}" class="btn btn-info btn-sm">Voir</a>
+                <a href="{% url 'stagiaires:edit' stagiaire.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'stagiaires:delete' stagiaire.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

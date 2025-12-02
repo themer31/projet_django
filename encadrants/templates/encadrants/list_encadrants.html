@@ -1,0 +1,30 @@
+{% extends "base.html" %} {% block title %}Liste des Encadrants{% endblock %} {% block content %}
+<h1>Liste des Encadrants</h1>
+<a href="{% url 'encadrants:add' %}" class="btn btn-primary mb-3">Ajouter un encadrant</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Spécialité</th>
+            <th>Téléphone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for encadrant in encadrants %}
+        <tr>
+            <td>{{ encadrant.nom }}</td>
+            <td>{{ encadrant.email }}</td>
+            <td>{{ encadrant.specialite }}</td>
+            <td>{{ encadrant.telephone }}</td>
+            <td>
+                <a href="{% url 'encadrants:detail' encadrant.id %}" class="btn btn-info btn-sm">Voir</a>
+                <a href="{% url 'encadrants:edit' encadrant.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'encadrants:delete' encadrant.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

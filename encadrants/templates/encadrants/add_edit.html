@@ -1,0 +1,8 @@
+{% extends "base.html" %} {% block title %}Ajouter / Modifier Encadrant{% endblock %} {% block content %}
+<h2>{{ view.object.pk|yesno:"Modifier Encadrant,Ajouter Encadrant" }}</h2>
+<form method="post">
+    {% csrf_token %} {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a href="{% url 'encadrants:list' %}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}
